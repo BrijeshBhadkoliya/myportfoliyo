@@ -7,7 +7,7 @@ import {
   Layers,
   Shapes,
   LayoutGrid,
-  MessageSquare,
+  FileText,
   Mail,
   Settings,
   Copy,
@@ -22,11 +22,11 @@ interface LayoutChromeProps {
 const NAV_ITEMS = [
   { id: 'introduce', icon: Home, label: 'Home' },
   { id: 'about', icon: User, label: 'About' },
-  { id: 'resume', icon: Briefcase, label: 'Resume' },
+  { id: 'resume', icon: Briefcase, label: 'Experience' },
   { id: 'services', icon: Layers, label: 'Services' },
   { id: 'skills', icon: Shapes, label: 'Skills' },
   { id: 'portfolio', icon: LayoutGrid, label: 'Portfolio' },
-  { id: 'testimonial', icon: MessageSquare, label: 'Testimonial' },
+  { id: 'resume-download', icon: FileText, label: 'Download CV' },
   { id: 'contact', icon: Mail, label: 'Contact' },
 ];
 
@@ -61,21 +61,20 @@ export const LayoutChrome: React.FC<LayoutChromeProps> = ({ activeSection }) => 
           initial={{ opacity: 0, x: -35 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="border border-[#333333] hover:border-[#484848] rounded-[30px] p-7 bg-[#1F1F1F] transition-colors"
+          className="border border-[#FFFFFF] hover:border-[#28E98C] rounded-[30px] p-10 bg-[#1F1F1F] transition-colors"
         >
           {/* Header Row */}
-          <div className="flex items-start justify-between ">
+          <div className="flex items-start justify-between">
             <div className="flex items-start gap-1">
               <span className="text-3xl font-bold tracking-tight text-white">
                 Brijesh Bhadkoliya
               </span>
-
             </div>
-
           </div>
           <p className="text-right text-xl text-white leading-snug max-w-[171px]">
             Backend Developer
           </p>
+
           {/* Live Availability Status Pill */}
           <div className="flex justify-center mb-5 mt-5">
             <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#262626] border border-[#333333] text-[15px] text-[#CCCCCC]">
@@ -90,8 +89,8 @@ export const LayoutChrome: React.FC<LayoutChromeProps> = ({ activeSection }) => 
           {/* Grayscale Portrait */}
           <div className="w-full aspect-square max-w-[225px] mx-auto rounded-[25px] overflow-hidden mb-5 bg-[#2A2A2A] group">
             <img
-              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80"
-              alt="Drake"
+              src="https://res.cloudinary.com/dgteut1q7/image/upload/v1796451104/Gemini_Generated_Image_ls00wjls00wjls00_i5ezw6.png?auto=format&fit=crop&w=600&q=80"
+              alt="Brijesh Bhadkoliya"
               className="w-full h-full object-cover grayscale contrast-125 group-hover:scale-105 transition duration-500"
             />
           </div>
@@ -116,64 +115,27 @@ export const LayoutChrome: React.FC<LayoutChromeProps> = ({ activeSection }) => 
             </p>
           </div>
 
-          {/* Extra Quick Info Pills */}
-          {/* <div className="flex flex-wrap items-center justify-center gap-1.5 mb-5">
-            {['UI/UX Design', 'Full-Stack', 'UTC-8'].map((tag) => (
-              <span
-                key={tag}
-                className="px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-wider text-[#999999] border border-[#333333]"
-              >
-                {tag}
-              </span>
-            ))}
-          </div> */}
-
-          {/* Copyright */}
-          {/* <p className="text-center text-[11px] text-[#777777] mb-5">
-            © 2026 Drake. All Rights Reserved
-          </p> */}
-
           {/* 4 Social Buttons */}
           <div className="flex items-center justify-center gap-2.5 mb-6">
-            {/* Twitter */}
             <motion.a
               whileHover={{ y: -3 }}
               whileTap={{ scale: 0.95 }}
-              href="https://twitter.com/your-username"
+              href="https://www.linkedin.com/in/brijesh-bhadkoliya"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Twitter"
+              aria-label="LinkedIn"
               className="w-10 h-10 rounded-full border border-[#333333] flex items-center justify-center text-[#999999] hover:text-[#28E98C] hover:border-[#28E98C] transition"
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M22 5.8a8.49 8.49 0
-                 0 1-2.36.64 4.13 4.13 0 0 0 1.81-2.27 8.21 8.21 0 0 1-2.61 1 4.1 4.1 0 0 0-7 3.74 11.64 11.64 0 0 1-8.45-4.29 4.16 4.16 0 0 0-.55 2.07 4.09 4.09 0 0 0 1.82 3.41 4.05 4.05 0 0 1-1.86-.51v.05a4.1 4.1 0 0 0 3.3 4 4.2 4.2 0 0 1-1.85.07 4.11 4.11 0 0 0 3.83 2.84A8.22 8.22 0 0 1 2 18.34a11.57 11.57 0 0 0 6.29 1.85A11.59 11.59 0 0 0 20 8.45v-.53A8.43 8.43 0 0 0 22 5.8Z"/>
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
               </svg>
             </motion.a>
 
-            {/* Dribbble */}
-            <motion.a
-              whileHover={{ y: -3 }}
-              whileTap={{ scale: 0.95 }}
-              href="https://dribbble.com/your-username"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Dribbble"
-              className="w-10 h-10 rounded-full border border-[#333333] flex items-center justify-center text-[#999999] hover:text-[#28E98C] hover:border-[#28E98C] transition"
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <circle cx="12" cy="12" r="10" />
-                <path d="M19.13 5.09C15.22 9.14 10 10.44 2.25 10.94" />
-                <path d="M21.75 12.84c-6.62-1.41-12.14 1-16.38 6.32" />
-                <path d="M8.56 2.75c4.37 6 6 9.42 8 17.72" />
-              </svg>
-            </motion.a>
 
-            {/* Instagram */}
             <motion.a
               whileHover={{ y: -3 }}
               whileTap={{ scale: 0.95 }}
-              href="https://instagram.com/your-username"
+              href="https://instagram.com/brijesh_bhadkoliya__999"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
@@ -186,11 +148,10 @@ export const LayoutChrome: React.FC<LayoutChromeProps> = ({ activeSection }) => 
               </svg>
             </motion.a>
 
-            {/* GitHub */}
             <motion.a
               whileHover={{ y: -3 }}
               whileTap={{ scale: 0.95 }}
-              href="https://github.com/your-username"
+              href="https://github.com/BrijeshBhadkoliya"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
@@ -202,7 +163,7 @@ export const LayoutChrome: React.FC<LayoutChromeProps> = ({ activeSection }) => 
             </motion.a>
           </div>
 
-          {/* HIRE ME! Green Button */}
+          {/* GET IN TOUCH Green Button */}
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
@@ -210,7 +171,7 @@ export const LayoutChrome: React.FC<LayoutChromeProps> = ({ activeSection }) => 
             className="w-full py-3.5 rounded-full bg-[#28E98C] hover:bg-transparent text-black hover:text-[#28E98C] border border-[#28E98C] font-medium text-sm flex items-center justify-center gap-2.5 transition cursor-pointer"
           >
             <Mail size={16} />
-            <span>HIRE ME!</span>
+            <span>GET IN TOUCH</span>
           </motion.button>
         </motion.div>
       </aside>
@@ -232,9 +193,10 @@ export const LayoutChrome: React.FC<LayoutChromeProps> = ({ activeSection }) => 
               onClick={() => scrollTo(item.id)}
               title={item.label}
               className={`group relative p-1 transition cursor-pointer ${isActive
-                ? 'text-[#28E98C]'
-                : 'text-[#999999] hover:text-white'
-                }`} >
+                  ? 'text-[#28E98C]'
+                  : 'text-[#999999] hover:text-white'
+                }`}
+            >
               <Icon size={18} />
               <span className="pointer-events-none opacity-0 group-hover:opacity-100 transition absolute right-10 top-1/2 -translate-y-1/2 bg-[#2A2A2A] border border-[#333333] text-white text-[11px] px-2.5 py-1 rounded-md whitespace-nowrap">
                 {item.label}
@@ -243,6 +205,7 @@ export const LayoutChrome: React.FC<LayoutChromeProps> = ({ activeSection }) => 
           );
         })}
       </motion.nav>
+
     </>
   );
 };
