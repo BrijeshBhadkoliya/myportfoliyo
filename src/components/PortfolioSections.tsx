@@ -12,9 +12,8 @@ import {
   Shapes,
   LayoutGrid,
   ArrowDown,
-  PenTool,
   Code2,
-  Share2,
+  Database
 } from 'lucide-react';
 import {
   TIMELINE_DATA,
@@ -290,11 +289,10 @@ export const PortfolioSections: React.FC = () => {
                   <h3 className="text-2xl font-normal text-white">
                     {service.title}
                   </h3>
-                  <div className="text-[#28E98C]">
-                    {service.type === 'design' && <PenTool size={24} />}
-                    {service.type === 'dev' && <Code2 size={24} />}
-                    {service.type === 'seo' && <Share2 size={24} />}
-                  </div>
+                 <div className="text-[#28E98C]">
+  {service.type === 'database' && <Database size={24} />}
+  {service.type === 'dev' && <Code2 size={24} />}
+</div>
                 </div>
                 <p className="text-sm text-[#999999] mb-7">
                   {service.description}
