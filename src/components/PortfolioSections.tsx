@@ -13,7 +13,7 @@ import {
   LayoutGrid,
   ArrowDown,
   Code2,
-  Database
+  Database,
 } from 'lucide-react';
 import {
   TIMELINE_DATA,
@@ -43,12 +43,11 @@ export const PortfolioSections: React.FC = () => {
         ease: 'power3.out',
       });
 
-      // 2. Scroll karte hi "MY PROJECTS" circle bottom-left corner mein dock ho jayega
+      // 2. Scroll karte hi "MY PROJECTS" circle bottom-right corner mein dock ho jayega
       const mm = gsap.matchMedia();
 
-   mm.add('(min-width: 1024px)', () => {
+      mm.add('(min-width: 1024px)', () => {
         const rect = badge.getBoundingClientRect();
-        // Target position: Bottom-Right corner (right: 28px, bottom: 28px)
         const targetX = window.innerWidth - rect.width - 28 - rect.left;
         const targetY = window.innerHeight - rect.height - 28 - rect.top;
 
@@ -91,18 +90,17 @@ export const PortfolioSections: React.FC = () => {
         </div>
 
         {/* Hero Heading */}
-        <h1 className="gsap-hero-line text-4xl sm:text-6xl lg:text-[64px] font-light leading-[1.15] tracking-tight mb-7">
-          Say Hi from <span className="text-[#28E98C] font-normal">Brijesh</span>,{' '}
-          <span className="block sm:inline">Fullstack Developer</span>
+        <h1 className="gsap-hero-line text-4xl sm:text-6xl lg:text-[60px] font-light leading-[1.15] tracking-tight mb-7">
+          Hi, I&apos;m <span className="text-[#28E98C] font-normal">Brijesh</span>{' '}
+          — a Backend Developer building fast, reliable APIs &amp; real-time web systems.
         </h1>
 
         {/* Subtitle */}
-        <p className="gsap-hero-line text-[#999999] text-base max-w-lg leading-relaxed mb-10">
-          I turn complex ideas into fast, reliable web apps, and I love what I do.
-          Just simple like that!
+        <p className="gsap-hero-line text-[#999999] text-base max-w-xl leading-relaxed mb-10">
+          I specialize in Node.js, Express, and scalable database architectures that keep web applications running smoothly under load.
         </p>
 
-        {/* Rotating Circular MY PROJECTS Badge (Scrolls to Bottom-Left Corner) */}
+        {/* Rotating Circular MY PROJECTS Badge */}
         <div className="gsap-hero-line flex justify-end mb-10 pr-4 relative z-40">
           <a
             ref={heroBadgeRef}
@@ -171,15 +169,15 @@ export const PortfolioSections: React.FC = () => {
               +
             </p>
             <p className="text-[11px] uppercase tracking-wider text-[#999999] leading-relaxed">
-              PROJECTS COMPLETED ON
+              PRODUCTION PROJECTS
               <br />
-              CSCODETECH
+              &amp; APIS DELIVERED
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* 2. ABOUT (Bento Card Layout + Stagger Animation) */}
+      {/* 2. ABOUT */}
       <section id="about" className="py-20">
         <Reveal>
           <div className="inline-flex items-center gap-2.5 border border-[#333333] rounded-full px-5 py-2 text-[11px] uppercase tracking-wider text-white mb-9">
@@ -190,8 +188,8 @@ export const PortfolioSections: React.FC = () => {
 
         <Reveal delay={0.1}>
           <h2 className="text-3xl sm:text-5xl font-light leading-[1.2] mb-10">
-            Every great product begins with an even{' '}
-            <span className="text-[#28E98C]">better problem to solve.</span>
+            Engineering clean, dependable{' '}
+            <span className="text-[#28E98C]">systems behind the scenes.</span>
           </h2>
         </Reveal>
 
@@ -203,16 +201,10 @@ export const PortfolioSections: React.FC = () => {
             className="border border-[#333333] hover:border-[#28E98C]/70 bg-[#1A1A1A]/70 rounded-[28px] p-8 sm:p-10 mb-6 transition-colors"
           >
             <p className="text-[#CCCCCC] text-[15px] sm:text-base leading-[1.85]">
-              Since beginning my journey as a developer over a year ago, I&apos;ve
-              engineered backend architectures, built real-time systems, and
-              collaborated with teams to create scalable web applications for
-              business use. I&apos;m quietly confident, naturally curious, and
-              perpetually working on improving my chops one coding problem at a time.
+              Over the past year, I&apos;ve focused on building the behind-the-scenes engines that power modern web apps—from multi-tenant REST APIs and role-based authentication to real-time tracking systems. I enjoy solving messy database bottlenecks, writing clean TypeScript/Node.js code, and turning complex business logic into dependable software.
             </p>
           </motion.div>
         </Reveal>
-
-    
       </section>
 
       {/* 3. RESUME */}
@@ -289,10 +281,10 @@ export const PortfolioSections: React.FC = () => {
                   <h3 className="text-2xl font-normal text-white">
                     {service.title}
                   </h3>
-                 <div className="text-[#28E98C]">
-  {service.type === 'database' && <Database size={24} />}
-  {service.type === 'dev' && <Code2 size={24} />}
-</div>
+                  <div className="text-[#28E98C]">
+                    {service.type === 'database' && <Database size={24} />}
+                    {service.type === 'dev' && <Code2 size={24} />}
+                  </div>
                 </div>
                 <p className="text-sm text-[#999999] mb-7">
                   {service.description}
@@ -317,7 +309,7 @@ export const PortfolioSections: React.FC = () => {
 
         <Reveal delay={0.1}>
           <h2 className="text-3xl sm:text-5xl font-light leading-[1.2] mb-10">
-            My <span className="text-[#28E98C]">Advantages</span>
+            Tech <span className="text-[#28E98C]">Stack</span>
           </h2>
         </Reveal>
 
@@ -349,7 +341,7 @@ export const PortfolioSections: React.FC = () => {
         </div>
       </section>
 
-      {/* 6. PORTFOLIO (Click any card -> React Router /project/:id) */}
+      {/* 6. PORTFOLIO */}
       <section id="portfolio" className="py-20">
         <Reveal>
           <div className="inline-flex items-center gap-2.5 border border-[#333333] rounded-full px-5 py-2 text-[11px] uppercase tracking-wider text-white mb-9">
